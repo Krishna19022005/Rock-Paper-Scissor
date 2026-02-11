@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RockPaperScissors</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            width: 100%;
+            
+        }
+        .wrapper{
+            max-width: 90%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            
+        }
+        h1{
+            background-color: rgb(18, 122, 201);
+            margin-top: 10px;
+            font-weight: 900;
+            color: white;
+            padding: 1rem 3rem;
+            font-size: 2rem;
+        }
+        .choices{
+            width: 100%;
+            max-width: 650px;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+            justify-items: center;
+        }
+        .choice{
+           width: 100%;
+           max-width: 200px;
+           aspect-ratio: 1/1;
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           transition: all 0.2s ease;
+           padding: 0;
+        }
+        .choice:hover img{
+            transform: scale(1.1);
+            box-shadow: 0px 0px 15px rgba(0, 128, 255, 0.6);
+            cursor: pointer;
+        }
+        .choice:active img{
+            transform: scale(0.95);
+            box-shadow: 0px 0px 5px rgba(0, 128, 255, 0.8);
+        }
+        img{
+            width:80%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .scoreBoard{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            gap: 8rem;
+        }
+        .user,.computer{
+            font-size: 4rem;
+        }
+        .scores{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .messageContainer{
+            margin-top: 1.5rem;
+            background-color: rgb(18, 122, 201);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+        }
+        #msg{
+            font-size: 2rem;
+            color: white;
+        }
+        .btn{
+            padding: 1rem 2rem;
+            color: white;
+             background-color: #4CAF50;
+             cursor: pointer;
+             border-radius: 10px;
+            border: none;
+            margin-top: 2rem;
+            font-size: 1rem;
+        }
+        .btn:hover{
+            background-color: #45a049;
+        }
+
+        @media (max-width:565px){
+            .wrapper{
+                gap:0;
+            }
+            h1{
+                font-weight: 900;
+                font-size: 1.6rem;
+            }
+            .choices{
+                max-width: 160px;
+                display: grid;
+                grid-template-columns: repeat(1,1fr);
+                gap:0;
+                aspect-ratio: auto;
+                padding: 0;
+            }
+            .choice{
+                max-height: 100px;
+            }
+            img{
+                width: 70%;
+                display: block;
+            }
+            .btn{
+                margin-top: 1rem;
+                font-size: 0.9rem;
+            }
+            #msg{
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width:435px){
+            h1{
+                font-weight: 700;
+                font-size: 1.4rem;
+            }
+            .user,.computer{
+                font-size: 3.5rem;
+            }
+        }
+        @media (min-width:377px) and (max-width:391px){
+            h1{
+                font-size: 1.3rem;
+            }
+        }
+        @media (max-width:376px){
+            h1{
+                font-weight: 700;
+                font-size: 1.2rem;
+                padding: 0.9rem 2.2rem;
+            }
+            .user,.computer{
+                font-size: 3.5rem;
+            }
+        }
+        @media (max-width:321px){
+            h1{
+                font-weight: 700;
+                font-size: 1;
+                padding: 0.8rem 2rem;
+            }
+            .user,.computer{
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <!--Wrapper-->
+    <div class="wrapper">
+        <!--Heading-->
+        <h1>Rock Paper Scissors</h1>
+
+        <!--Choices Container-->
+        <div class="choices">
+            <div class="choice" id="rock"><img src="assets/rock.png" alt="Rock"></div>
+            <div class="choice" id="paper"><img src="assets/paper.png" alt="Papper"></div>
+            <div class="choice" id="scissors"><img src="assets/scissors.png" alt="Scissors"></div>
+        </div>
+
+        <!--ScoreBoard-->
+        <div class="scoreBoard">
+            <div class="scores">
+                <p class="user">0</p>
+                <p>You</p>
+            </div>
+            <div class="scores">
+                <p class="computer">0</p>
+                <p>Comp</p>
+            </div>
+        </div>
+
+        <!--Message Container-->
+        <div class="messageContainer">
+            <p id="msg">Play Your Move</p>
+        </div>
+
+        <!--Restart Button-->
+        <button class="btn">Restart</button>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
